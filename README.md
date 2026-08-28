@@ -169,3 +169,7 @@ These metrics focus on the speed and validity of the optimizer's output, rather 
 `The overall release confidence is Medium-High. Functional testing acheived 95% planned coverage, with all critical configuration, persistence and execution scenarios passing.
 Optimization regression testing showed no hard-constraint violations across the reference datasetsand solution-quality drift remained below the agreed X% tolerance. P95 optimization comlpetion time increased by approximately Y% compared with the previous release, but remains below the agreed acceptance treshold. A single medium-severity defect remains open which affects non-critical UI validation and has documented workarounds. The defect does not affect optimization correctnes or result quality.
 Based on the current evidence, I cautiously recommend release, subject to product and scientific stakeholder acceptance of the remaining defect and noted performance degradation.`
+
+#Additional Notes
+While I believe I covered the most important parts of the feature, normally I would include non-functional tests in the test plan.
+Furthermore, in retrospect I would provide the text files in .md format
