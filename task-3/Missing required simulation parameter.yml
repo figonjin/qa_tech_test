@@ -1,0 +1,48 @@
+info:
+  name: Missing required simulation parameter
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://127.0.0.1:8000/simulate/
+  body:
+    type: json
+    data: |-
+      {
+        "input_data": {
+          "i1": 1.2
+        },
+        "model_params": {
+          "a": 1.0,
+          "b": 5
+        }
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Response status is 422", function () {
+          expect(res.getStatus()).to.equal(422);
+        });
+
+        const response = res.getBody();
+
+        test("Response identifies the missing field", function () {
+          expect(response).to.have.property("detail");
+          expect(response.detail[0].loc).to.include("i2");
+        });
+
+        test("Response does not produce a simulation result", function () {
+          expect(response).to.not.have.property("inputs");
+          expect(response).to.not.have.property("outputs");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

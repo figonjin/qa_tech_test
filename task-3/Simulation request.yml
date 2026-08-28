@@ -1,0 +1,55 @@
+info:
+  name: Simulation request
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://127.0.0.1:8000/simulate/
+  body:
+    type: json
+    data: |-
+      {
+        "input_data": {
+          "i1": 1.2,
+          "i2": 3.4
+        },
+        "model_params": {
+          "a": 1.0,
+          "b": 5
+        }
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Response status is 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        const response = res.getBody();
+
+        test("Response contains inputs and outputs", function () {
+          expect(response).to.have.property("inputs");
+          expect(response).to.have.property("outputs");
+        });
+
+        test("Returned inputs match request", function () {
+          expect(response.inputs.i1).to.eql(1.2);
+          expect(response.inputs.i2).to.eql(3.4);
+        });
+
+        test("All expected outputs are present", function () {
+          expect(response.outputs).to.have.property("o1");
+          expect(response.outputs).to.have.property("o2");
+          expect(response.outputs).to.have.property("o3");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

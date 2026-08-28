@@ -1,0 +1,51 @@
+info:
+  name: Simulation calculation correctness
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://127.0.0.1:8000/simulate/
+  body:
+    type: json
+    data: |-
+      {
+        "input_data": {
+          "i1": 2.0,
+          "i2": 3.0
+        },
+        "model_params": {
+          "a": 1.0,
+          "b": 1.0
+        }
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Response status is 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        const response = res.getBody();
+
+        test("o1 is correct", function () {
+          expect(response.outputs.o1).to.not.deep.eql("5");
+        });
+
+        test("o2 is within tolerance", function() {
+          expect(response.outputs.o2).to.not.deep.be.closeTo(-0.0807, 0.000001);
+        });
+
+        test("o3 is within tolerance", function() {
+          expect(response.outputs.o2).to.not.deep.be.closeTo(0.9, 0.000001);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
